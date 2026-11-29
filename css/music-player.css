@@ -55,17 +55,35 @@
   border-radius: 50%;
   overflow: hidden;
   background: #1a2840;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28);
 }
 .mp[data-playing="true"] .mp__disc {
   animation: mp-spin 18s linear infinite;
 }
 .mp__disc img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* 唱片中心精致轴孔 + 玻璃斜向高光 */
+.mp__disc::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .86);
+  background: radial-gradient(circle, rgba(22, 34, 56, .88) 45%, rgba(255, 255, 255, .4) 100%);
+  box-shadow: 0 0 0 2px rgba(18, 30, 52, .22);
+  pointer-events: none;
+}
 .mp__disc::after {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
   border-radius: inherit;
-  background: linear-gradient(150deg, rgba(255, 255, 255, .28), transparent 42%, rgba(12, 22, 40, .3));
+  background: linear-gradient(145deg, rgba(255, 255, 255, .34), transparent 44%, rgba(12, 22, 40, .26));
 }
 
 .mp__badge {
@@ -197,17 +215,47 @@
 .mp__close:hover { background: var(--mp-accent); color: #fff; transform: translateX(-1px); }
 .mp__close:focus-visible { outline: 2px solid var(--mp-accent); outline-offset: 2px; }
 
+.mp__art-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 2px 0 4px;
+}
+/* 随每首歌封面色彩实时变化的漫反射氛围光晕 */
+.mp__art-glow {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  width: 212px;
+  height: 212px;
+  transform: translateX(-50%) scale(.96);
+  border-radius: 26px;
+  object-fit: cover;
+  filter: blur(24px) saturate(1.55);
+  opacity: .52;
+  pointer-events: none;
+  transition: opacity .5s ease, transform .6s ease;
+}
+.mp[data-playing="true"] .mp__art-glow {
+  opacity: .72;
+  transform: translateX(-50%) scale(1.02);
+}
+
 .mp__art {
   position: relative;
+  z-index: 1;
+  width: 100%;
   aspect-ratio: 1 / 1;
-  max-width: 228px;
+  max-width: 224px;
   margin-inline: auto;
   overflow: hidden;
-  border-radius: 18px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, .72);
   background: #1a2840;
   box-shadow:
-    0 22px 42px -24px rgba(18, 42, 74, .75),
-    0 6px 18px -12px rgba(18, 42, 74, .42);
+    0 20px 38px -20px rgba(18, 42, 74, .65),
+    0 6px 16px -10px rgba(18, 42, 74, .34),
+    inset 0 1px 0 rgba(255, 255, 255, .55);
 }
 .mp__art img {
   display: block;
@@ -217,13 +265,15 @@
   transform: scale(1.001);
   transition: transform 8s cubic-bezier(.2, .6, .3, 1);
 }
-.mp[data-playing="true"] .mp__art img { transform: scale(1.045); }
+.mp[data-playing="true"] .mp__art img { transform: scale(1.055); }
 .mp__art::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(135deg, rgba(255, 255, 255, .22), transparent 38%, transparent 72%, rgba(255, 255, 255, .1));
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, .26), transparent 36%, transparent 72%, rgba(255, 255, 255, .14)),
+    radial-gradient(circle at 50% 100%, rgba(12, 20, 38, .18), transparent 55%);
 }
 
 .mp__meta { margin: 14px 2px 0; }

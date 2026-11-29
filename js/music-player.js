@@ -8,7 +8,7 @@
 const TRACKS = [
   {
     src: '/music/unique.mp3',
-    cover: '/music/unique-cover.webp',
+    cover: '/music/unique-cover.webp?v=art2',
     title: '唯一',
     artist: 'G.E.M. 邓紫棋',
     album: 'T.I.M.E.',
@@ -16,7 +16,7 @@ const TRACKS = [
   },
   {
     src: '/music/fan-fang-xiang-de-zhong.mp3',
-    cover: '/music/fan-fang-xiang-de-zhong.webp',
+    cover: '/music/fan-fang-xiang-de-zhong.webp?v=art2',
     title: '反方向的钟',
     artist: '周杰伦',
     album: '叶惠美',
@@ -24,7 +24,7 @@ const TRACKS = [
   },
   {
     src: '/music/chun-jiao-yu-zhi-ming.mp3',
-    cover: '/music/chun-jiao-yu-zhi-ming.webp',
+    cover: '/music/chun-jiao-yu-zhi-ming.webp?v=art2',
     title: '春娇与志明',
     artist: '街道办GDC / 欧阳耀莹',
     album: '春娇与志明',
@@ -32,7 +32,7 @@ const TRACKS = [
   },
   {
     src: '/music/pao-mo.mp3',
-    cover: '/music/pao-mo.webp',
+    cover: '/music/pao-mo.webp?v=art2',
     title: '泡沫',
     artist: 'G.E.M. 邓紫棋',
     album: 'Xposed',
@@ -40,7 +40,7 @@ const TRACKS = [
   },
   {
     src: '/music/yuan-fen-yi-dao-qiao.mp3',
-    cover: '/music/yuan-fen-yi-dao-qiao.webp',
+    cover: '/music/yuan-fen-yi-dao-qiao.webp?v=art2',
     title: '缘分一道桥',
     artist: '王力宏 / 谭维维',
     album: '长城',
@@ -80,8 +80,11 @@ const TRACKS = [
           </button>
         </div>
 
-        <div class="mp__art">
-          <img src="${first.cover}" alt="《${first.title}》封面" width="640" height="640" decoding="async">
+        <div class="mp__art-stage">
+          <img class="mp__art-glow" src="${first.cover}" alt="" aria-hidden="true" width="640" height="640" decoding="async">
+          <div class="mp__art">
+            <img src="${first.cover}" alt="《${first.title}》封面" width="640" height="640" decoding="async">
+          </div>
         </div>
 
         <div class="mp__meta">
@@ -126,6 +129,7 @@ const TRACKS = [
   const triggerCover = $('.mp__disc img');
   const panel = $('.mp__panel');
   const artCover = $('.mp__art img');
+  const artGlow = $('.mp__art-glow');
   const metaTitle = $('.mp__title');
   const metaSub = $('.mp__sub');
   const countLabel = $('.mp__count');
@@ -308,6 +312,7 @@ const TRACKS = [
     const value = track();
     triggerCover.src = value.cover;
     artCover.src = value.cover;
+    if (artGlow) artGlow.src = value.cover;
     artCover.alt = '《' + value.title + '》封面';
     metaTitle.textContent = value.title;
     metaTitle.title = value.title;

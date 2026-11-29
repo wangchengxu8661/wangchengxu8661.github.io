@@ -4115,9 +4115,13 @@ figure.highlight pre .javascript .function {
   padding: 40px 20px;
   width: 100%;
   text-align: center;
+  padding: 10px 8px;
+  background-color: rgba(0,0,0,0.1);
 }
-#footer .footer-other .framework-info {
-  display: block;
+#footer .footer-other .copyright,
+#footer .footer-other .framework-info,
+#footer .footer-other .footer_custom_text {
+  font-size: 0.9em;
 }
 #page-header {
   position: relative;
@@ -7268,6 +7272,20 @@ blockquote.pullquote.right {
   -o-animation: spin 1s linear infinite;
   -ms-animation: spin 1s linear infinite;
   animation: spin 1s linear infinite;
+}
+@media screen and (max-width: 768px) {
+  #local-search .search-dialog .search-result-list {
+    max-height: calc(var(--search-height) - 200px) !important;
+  }
+}
+#local-search #local-search-stats .search-result-stats {
+  text-align: left;
+}
+#local-search .search-keyword {
+  font-weight: 600;
+}
+#local-search #loading-database ~ * {
+  visibility: hidden;
 }
 @-moz-keyframes spin {
   to {
