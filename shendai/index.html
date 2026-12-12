@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>noel.js · 3D 粒子圣诞树 | Xur0n</title>
+  <meta name="description" content="来自代码的浪漫 — 3D WebGL 粒子圣诞树与极光星海交互动画。">
+  <link rel="icon" href="/img/profile-favicon.png" type="image/png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <canvas id="scene" aria-label="3D 粒子圣诞树交互画布"></canvas>
+
+  <!-- 左上角 noel.js 场景推进代码浮层 -->
+  <aside id="code-hud" class="code-hud" aria-label="场景推进状态">
+    <div class="code-header">
+      <span class="code-filename">noel.js</span>
+      <span id="elapsed-time" class="code-timer">0.0 s</span>
+    </div>
+    <div class="code-divider"></div>
+    <div class="code-body" role="list">
+      <div class="code-comment">// 场景推进</div>
+      <button type="button" class="code-line" data-stage="0" role="listitem">
+        <span class="line-indicator" aria-hidden="true"></span>
+        <span class="line-no">01</span>
+        <span class="line-code"><span class="tok-kw">const</span> <span class="tok-id">portal</span> <span class="tok-op">=</span> <span class="tok-fn">crossGate</span><span class="tok-p">(</span><span class="tok-arg">t</span><span class="tok-p">);</span></span>
+      </button>
+      <button type="button" class="code-line" data-stage="1" role="listitem">
+        <span class="line-indicator" aria-hidden="true"></span>
+        <span class="line-no">02</span>
+        <span class="line-code"><span class="tok-kw">const</span> <span class="tok-id">lid</span> <span class="tok-op">=</span> <span class="tok-fn">openGift</span><span class="tok-p">(</span><span class="tok-arg">t</span><span class="tok-p">);</span></span>
+      </button>
+      <button type="button" class="code-line is-active" data-stage="2" role="listitem">
+        <span class="line-indicator" aria-hidden="true"></span>
+        <span class="line-no">03</span>
+        <span class="line-code"><span class="tok-kw">const</span> <span class="tok-id">pine</span> <span class="tok-op">=</span> <span class="tok-fn">formTree</span><span class="tok-p">(</span><span class="tok-arg">t</span><span class="tok-p">);</span></span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- 右下角极简交互控制栏（静默时自动淡出） -->
+  <nav id="controls" class="controls" aria-label="场景控制">
+    <button type="button" id="btn-replay" class="ctrl-btn" title="重新播放完整入场动画">重播</button>
+    <button type="button" id="btn-palette" class="ctrl-btn" title="切换星光配色">樱花粉</button>
+    <button type="button" id="btn-music" class="ctrl-btn" title="开启或关闭八音盒旋律">音乐 · 关</button>
+    <button type="button" id="btn-hud" class="ctrl-btn" title="隐藏或显示代码面板">代码</button>
+    <button type="button" id="btn-fullscreen" class="ctrl-btn" title="切换全屏观看">全屏</button>
+    <a href="/" class="ctrl-btn ctrl-link" title="返回 Xur0nの小屋">← 博客</a>
+  </nav>
+
+  <!-- 极简底部交互提示，几秒后自动柔和淡出 -->
+  <div id="hint" class="hint" aria-hidden="true">拖拽旋转 · 滚轮缩放 · 点击释放星愿</div>
+
+  <!-- WebGL 不可用时的兜底提示 -->
+  <div id="fallback" class="fallback" hidden>
+    <p>当前浏览器未启用 WebGL，无法渲染 3D 粒子圣诞树。</p>
+    <a href="/">返回首页</a>
+  </div>
+
+  <script src="./noel.js"></script>
+</body>
+</html>
